@@ -5,9 +5,10 @@ import Home from "./pages/Home";
 import ProtectedRoute from "./components/ProtectedRoute";
 import { Toaster } from "react-hot-toast";
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import LiveSessionsPage from "./pages/LiveSessions";
 import SessionDetailsPage from "./pages/sessionDetailPage";
 import LiveSessionView from "./pages/LiveSessionView";
+import LiveSessions from "./pages/LiveSessions";
+
 function App() {
   // Initialize React Query's QueryClient
   const queryClient = new QueryClient();
@@ -30,7 +31,7 @@ function App() {
           <Route
             path="/live"
             element={
-              <LiveSessionsPage />
+              <LiveSessions />
             }
           />
           <Route

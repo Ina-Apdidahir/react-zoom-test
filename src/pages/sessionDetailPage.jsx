@@ -59,6 +59,10 @@ export default function SessionDetailsPage() {
    navigate(`/live/${id}/join?mode=host`);
   };
 
+  const handleJoin =  () => {
+   navigate(`/live/${id}/join?mode=attendee`);
+  };
+
   return (
     <div className=" max-container min-h-svh mx-auto px-4 py-10 max-w-4xl">
       <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 p-8">
@@ -129,6 +133,15 @@ export default function SessionDetailsPage() {
               className="flex-1 bg-gray-900 dark:bg-gray-700 text-white px-6 py-3 rounded-xl font-bold"
             >
               Start as Host
+            </button>
+          )}
+
+             {session.status !== "ENDED" && (
+            <button
+              onClick={handleJoin}
+              className="flex-1 bg-gray-900 dark:bg-gray-700 text-white px-6 py-3 rounded-xl font-bold"
+            >
+              Join Session
             </button>
           )}
 

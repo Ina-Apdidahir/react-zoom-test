@@ -31,7 +31,7 @@ const ZoomMeeting = ({ sdkConfig }) => {
     console.log(`Role (0=Student, 1=Host): ${role}`);
     console.log(`User Name: ${userName}`);
     console.log(`SDK Key (should match JWT payload): ${sdkKey}`);
-    console.log(`Signature (JWT): ${signature.substring(0, 30)}...`); // Log truncated signature
+    console.log(`Signature (JWT): ${signature}`); // Log truncated signature
     console.log("-----------------------------");
     // ------------------------------------------------------------------
 
@@ -39,7 +39,7 @@ const ZoomMeeting = ({ sdkConfig }) => {
       console.log("Attempting to join meeting...");
       
       client.current.join({
-        sdkKey: sdkKey,
+        // sdkKey: sdkKey,
         signature: signature,
         meetingNumber: meetingNumber,
         password: password,
